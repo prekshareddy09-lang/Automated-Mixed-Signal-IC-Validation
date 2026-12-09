@@ -1,0 +1,16 @@
+{
+    "data_type": "SYNTHETIC_ADC_SPECTRAL_SIMULATION",
+    "resolution_bits": 12,
+    "sample_count": 4096,
+    "fundamental_bin": 37,
+    "harmonic_count": 5,
+    "SNR_dB": 73.52200970166635,
+    "SNDR_dB": 73.52140990293356,
+    "THD_dB": -112.1194974730654,
+    "SFDR_dB": 90.87011682275518,
+    "ENOB_bits": 11.920499983876006,
+    "reference_voltage_V": 0.75,
+    "sample_rate_Hz": 1000000.0,
+    "fundamental_frequency_Hz": 9033.203125,
+    "input_amplitude_V": 0.35
+}

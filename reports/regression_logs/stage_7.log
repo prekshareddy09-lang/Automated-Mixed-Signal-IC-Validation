@@ -1,0 +1,69 @@
+COMMAND: /home/preksha/MIXED_SIGNAL_VALIDATION/.venv/bin/python -m pytest -v
+RETURN CODE: 0
+
+STDOUT:
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /home/preksha/MIXED_SIGNAL_VALIDATION/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/preksha/MIXED_SIGNAL_VALIDATION
+collecting ... collected 54 items
+
+tests/test_adc_model.py::test_resolution PASSED                          [  1%]
+tests/test_adc_model.py::test_lsb PASSED                                 [  3%]
+tests/test_adc_model.py::test_zero_input PASSED                          [  5%]
+tests/test_adc_model.py::test_midscale PASSED                            [  7%]
+tests/test_adc_model.py::test_full_scale PASSED                          [  9%]
+tests/test_adc_model.py::test_array_conversion PASSED                    [ 11%]
+tests/test_adc_model.py::test_quantization_rms PASSED                    [ 12%]
+tests/test_adc_model.py::test_invalid_input[-0.01] PASSED                [ 14%]
+tests/test_adc_model.py::test_invalid_input[0.76] PASSED                 [ 16%]
+tests/test_adc_model.py::test_invalid_input[nan] PASSED                  [ 18%]
+tests/test_adc_model.py::test_invalid_input[inf] PASSED                  [ 20%]
+tests/test_adc_model.py::test_invalid_configuration PASSED               [ 22%]
+tests/test_adc_model.py::test_ideal_characterization PASSED              [ 24%]
+tests/test_adc_model.py::test_offset_detection PASSED                    [ 25%]
+tests/test_adc_model.py::test_gain_detection PASSED                      [ 27%]
+tests/test_adc_model.py::test_dnl_inl_detection PASSED                   [ 29%]
+tests/test_adc_model.py::test_reject_non_monotonic_transitions PASSED    [ 31%]
+tests/test_adc_model.py::test_reject_wrong_transition_count PASSED       [ 33%]
+tests/test_adc_model.py::test_reject_out_of_range_transitions PASSED     [ 35%]
+tests/test_advanced_adc.py::test_default_adc_configuration PASSED        [ 37%]
+tests/test_advanced_adc.py::test_transition_count PASSED                 [ 38%]
+tests/test_advanced_adc.py::test_default_simulation_is_reproducible PASSED [ 40%]
+tests/test_advanced_adc.py::test_default_adc_passes_specifications PASSED [ 42%]
+tests/test_advanced_adc.py::test_offset_error_is_detected PASSED         [ 44%]
+tests/test_advanced_adc.py::test_noise_limit_is_enforced PASSED          [ 46%]
+tests/test_advanced_adc.py::test_custom_specification_limits PASSED      [ 48%]
+tests/test_advanced_adc.py::test_invalid_resolution_rejected PASSED      [ 50%]
+tests/test_advanced_adc.py::test_invalid_reference_rejected PASSED       [ 51%]
+tests/test_advanced_adc.py::test_negative_noise_rejected PASSED          [ 53%]
+tests/test_advanced_adc.py::test_missing_codes_and_monotonicity_reported PASSED [ 55%]
+tests/test_advanced_adc.py::test_reports_are_generated PASSED            [ 57%]
+tests/test_instrumentation.py::test_simulated_dmm_identity PASSED        [ 59%]
+tests/test_instrumentation.py::test_simulated_scope_identity PASSED      [ 61%]
+tests/test_instrumentation.py::test_dmm_voltage_measurement PASSED       [ 62%]
+tests/test_instrumentation.py::test_scope_frequency_measurement PASSED   [ 64%]
+tests/test_instrumentation.py::test_invalid_instrument_type PASSED       [ 66%]
+tests/test_instrumentation.py::test_unsupported_scpi_command PASSED      [ 68%]
+tests/test_instrumentation.py::test_closed_instrument_rejects_query PASSED [ 70%]
+tests/test_instrumentation.py::test_automation_returns_four_measurements PASSED [ 72%]
+tests/test_regulator_characterization.py::test_line_regulation_calculation PASSED [ 74%]
+tests/test_regulator_characterization.py::test_load_regulation_calculation PASSED [ 75%]
+tests/test_regulator_characterization.py::test_extract_operating_voltage PASSED [ 77%]
+tests/test_regulator_characterization.py::test_extract_operating_voltage_rejects_missing_value PASSED [ 79%]
+tests/test_regulator_characterization.py::test_netlist_contains_regulator_model PASSED [ 81%]
+tests/test_regulator_characterization.py::test_transient_netlist_contains_load_step PASSED [ 83%]
+tests/test_spectral_analysis.py::test_spectral_metrics_are_returned PASSED [ 85%]
+tests/test_spectral_analysis.py::test_ideal_adc_enob_is_reasonable PASSED [ 87%]
+tests/test_spectral_analysis.py::test_snr_not_less_than_sndr PASSED      [ 88%]
+tests/test_spectral_analysis.py::test_distortion_reduces_sndr PASSED     [ 90%]
+tests/test_spectral_analysis.py::test_invalid_inputs_rejected[codes0-12-1] PASSED [ 92%]
+tests/test_spectral_analysis.py::test_invalid_inputs_rejected[codes1-12-1] PASSED [ 94%]
+tests/test_spectral_analysis.py::test_invalid_inputs_rejected[codes2-12-3] PASSED [ 96%]
+tests/test_spectral_analysis.py::test_invalid_inputs_rejected[codes3-12-3] PASSED [ 98%]
+tests/test_spectral_analysis.py::test_invalid_inputs_rejected[codes4-12-0] PASSED [100%]
+
+============================== 54 passed in 0.87s ==============================
+
+STDERR:
+

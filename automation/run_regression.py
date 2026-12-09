@@ -27,6 +27,9 @@ STAGES = [
     ("Advanced ADC characterization", [
         sys.executable, "scripts/run_advanced_adc_characterization.py"
     ]),
+    ("ADC spectral characterization", [
+        sys.executable, "scripts/run_adc_spectral_analysis.py"
+    ]),
     ("Python automated test suite", [
         sys.executable, "-m", "pytest", "-v"
     ]),
