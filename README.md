@@ -385,6 +385,11 @@ Developed as a mixed-signal characterization and validation automation portfolio
 
 ## 🏆 Test Coverage
 
+### Detailed Coverage Report
+
+![Detailed Python Coverage Report](docs/images/coverage-report.webp)
+
+
 ![Coverage](https://img.shields.io/badge/Statement_Coverage-100%25-brightgreen?style=for-the-badge) ![Tests](https://img.shields.io/badge/Tests-121_Passed-success?style=for-the-badge)
 
 | Metric | Result |
