@@ -1,79 +1,22 @@
-COMMAND: /home/preksha/MIXED_SIGNAL_VALIDATION/.venv/bin/python -m pytest -v
+COMMAND: /home/preksha/MIXED_SIGNAL_VALIDATION/.venv/bin/python -m instrumentation.measurement_uncertainty
 RETURN CODE: 0
 
 STDOUT:
-============================= test session starts ==============================
-platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /home/preksha/MIXED_SIGNAL_VALIDATION/.venv/bin/python
-cachedir: .pytest_cache
-rootdir: /home/preksha/MIXED_SIGNAL_VALIDATION
-collecting ... collected 64 items
-
-tests/test_adc_model.py::test_resolution PASSED                          [  1%]
-tests/test_adc_model.py::test_lsb PASSED                                 [  3%]
-tests/test_adc_model.py::test_zero_input PASSED                          [  4%]
-tests/test_adc_model.py::test_midscale PASSED                            [  6%]
-tests/test_adc_model.py::test_full_scale PASSED                          [  7%]
-tests/test_adc_model.py::test_array_conversion PASSED                    [  9%]
-tests/test_adc_model.py::test_quantization_rms PASSED                    [ 10%]
-tests/test_adc_model.py::test_invalid_input[-0.01] PASSED                [ 12%]
-tests/test_adc_model.py::test_invalid_input[0.76] PASSED                 [ 14%]
-tests/test_adc_model.py::test_invalid_input[nan] PASSED                  [ 15%]
-tests/test_adc_model.py::test_invalid_input[inf] PASSED                  [ 17%]
-tests/test_adc_model.py::test_invalid_configuration PASSED               [ 18%]
-tests/test_adc_model.py::test_ideal_characterization PASSED              [ 20%]
-tests/test_adc_model.py::test_offset_detection PASSED                    [ 21%]
-tests/test_adc_model.py::test_gain_detection PASSED                      [ 23%]
-tests/test_adc_model.py::test_dnl_inl_detection PASSED                   [ 25%]
-tests/test_adc_model.py::test_reject_non_monotonic_transitions PASSED    [ 26%]
-tests/test_adc_model.py::test_reject_wrong_transition_count PASSED       [ 28%]
-tests/test_adc_model.py::test_reject_out_of_range_transitions PASSED     [ 29%]
-tests/test_advanced_adc.py::test_default_adc_configuration PASSED        [ 31%]
-tests/test_advanced_adc.py::test_transition_count PASSED                 [ 32%]
-tests/test_advanced_adc.py::test_default_simulation_is_reproducible PASSED [ 34%]
-tests/test_advanced_adc.py::test_default_adc_passes_specifications PASSED [ 35%]
-tests/test_advanced_adc.py::test_offset_error_is_detected PASSED         [ 37%]
-tests/test_advanced_adc.py::test_noise_limit_is_enforced PASSED          [ 39%]
-tests/test_advanced_adc.py::test_custom_specification_limits PASSED      [ 40%]
-tests/test_advanced_adc.py::test_invalid_resolution_rejected PASSED      [ 42%]
-tests/test_advanced_adc.py::test_invalid_reference_rejected PASSED       [ 43%]
-tests/test_advanced_adc.py::test_negative_noise_rejected PASSED          [ 45%]
-tests/test_advanced_adc.py::test_missing_codes_and_monotonicity_reported PASSED [ 46%]
-tests/test_advanced_adc.py::test_reports_are_generated PASSED            [ 48%]
-tests/test_instrumentation.py::test_simulated_dmm_identity PASSED        [ 50%]
-tests/test_instrumentation.py::test_simulated_scope_identity PASSED      [ 51%]
-tests/test_instrumentation.py::test_dmm_voltage_measurement PASSED       [ 53%]
-tests/test_instrumentation.py::test_scope_frequency_measurement PASSED   [ 54%]
-tests/test_instrumentation.py::test_invalid_instrument_type PASSED       [ 56%]
-tests/test_instrumentation.py::test_unsupported_scpi_command PASSED      [ 57%]
-tests/test_instrumentation.py::test_closed_instrument_rejects_query PASSED [ 59%]
-tests/test_instrumentation.py::test_automation_returns_four_measurements PASSED [ 60%]
-tests/test_monte_carlo.py::test_reproducibility PASSED                   [ 62%]
-tests/test_monte_carlo.py::test_trial_and_yield_accounting PASSED        [ 64%]
-tests/test_monte_carlo.py::test_statistical_values_are_valid PASSED      [ 65%]
-tests/test_monte_carlo.py::test_input_voltage_variation_is_included PASSED [ 67%]
-tests/test_monte_carlo.py::test_reports_are_generated PASSED             [ 68%]
-tests/test_pvt_analysis.py::test_all_27_pvt_combinations PASSED          [ 70%]
-tests/test_pvt_analysis.py::test_nominal_corner_output PASSED            [ 71%]
-tests/test_pvt_analysis.py::test_all_corner_outputs_are_finite PASSED    [ 73%]
-tests/test_pvt_analysis.py::test_corner_metadata PASSED                  [ 75%]
-tests/test_pvt_analysis.py::test_pvt_report_generation PASSED            [ 76%]
-tests/test_regulator_characterization.py::test_line_regulation_calculation PASSED [ 78%]
-tests/test_regulator_characterization.py::test_load_regulation_calculation PASSED [ 79%]
-tests/test_regulator_characterization.py::test_extract_operating_voltage PASSED [ 81%]
-tests/test_regulator_characterization.py::test_extract_operating_voltage_rejects_missing_value PASSED [ 82%]
-tests/test_regulator_characterization.py::test_netlist_contains_regulator_model PASSED [ 84%]
-tests/test_regulator_characterization.py::test_transient_netlist_contains_load_step PASSED [ 85%]
-tests/test_spectral_analysis.py::test_spectral_metrics_are_returned PASSED [ 87%]
-tests/test_spectral_analysis.py::test_ideal_adc_enob_is_reasonable PASSED [ 89%]
-tests/test_spectral_analysis.py::test_snr_not_less_than_sndr PASSED      [ 90%]
-tests/test_spectral_analysis.py::test_distortion_reduces_sndr PASSED     [ 92%]
-tests/test_spectral_analysis.py::test_invalid_inputs_rejected[codes0-12-1] PASSED [ 93%]
-tests/test_spectral_analysis.py::test_invalid_inputs_rejected[codes1-12-1] PASSED [ 95%]
-tests/test_spectral_analysis.py::test_invalid_inputs_rejected[codes2-12-3] PASSED [ 96%]
-tests/test_spectral_analysis.py::test_invalid_inputs_rejected[codes3-12-3] PASSED [ 98%]
-tests/test_spectral_analysis.py::test_invalid_inputs_rejected[codes4-12-0] PASSED [100%]
-
-============================== 64 passed in 1.95s ==============================
+{
+    "sample_count": 30,
+    "mean_voltage_V": 3.300033628241615,
+    "sample_standard_deviation_V": 0.0015534981396339432,
+    "type_a_standard_uncertainty_V": 0.00028362865803994037,
+    "type_b_accuracy_uncertainty_V": 0.003059975841979366,
+    "type_b_resolution_uncertainty_V": 0.0002886751345948129,
+    "combined_standard_uncertainty_V": 0.00308662124376999,
+    "coverage_factor": 2.0,
+    "expanded_uncertainty_V": 0.00617324248753998,
+    "lower_expanded_limit_V": 3.2938603857540754,
+    "upper_expanded_limit_V": 3.306206870729155,
+    "data_type": "SYNTHETIC_MEASUREMENT_UNCERTAINTY_ANALYSIS",
+    "model_limitation": "Simulated readings and illustrative instrument assumptions; not physical measurements."
+}
 
 STDERR:
 

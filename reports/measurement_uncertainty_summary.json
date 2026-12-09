@@ -1,0 +1,15 @@
+{
+    "sample_count": 30,
+    "mean_voltage_V": 3.300033628241615,
+    "sample_standard_deviation_V": 0.0015534981396339432,
+    "type_a_standard_uncertainty_V": 0.00028362865803994037,
+    "type_b_accuracy_uncertainty_V": 0.003059975841979366,
+    "type_b_resolution_uncertainty_V": 0.0002886751345948129,
+    "combined_standard_uncertainty_V": 0.00308662124376999,
+    "coverage_factor": 2.0,
+    "expanded_uncertainty_V": 0.00617324248753998,
+    "lower_expanded_limit_V": 3.2938603857540754,
+    "upper_expanded_limit_V": 3.306206870729155,
+    "data_type": "SYNTHETIC_MEASUREMENT_UNCERTAINTY_ANALYSIS",
+    "model_limitation": "Simulated readings and illustrative instrument assumptions; not physical measurements."
+}

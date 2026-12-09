@@ -36,6 +36,9 @@ STAGES = [
     ("Regulator Monte Carlo analysis", [
         sys.executable, "-m", "voltage_regulator.monte_carlo"
     ]),
+    ("Measurement uncertainty analysis", [
+        sys.executable, "-m", "instrumentation.measurement_uncertainty"
+    ]),
     ("Python automated test suite", [
         sys.executable, "-m", "pytest", "-v"
     ]),
