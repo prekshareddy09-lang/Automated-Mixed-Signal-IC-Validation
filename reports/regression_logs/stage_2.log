@@ -1,0 +1,42 @@
+COMMAND: /home/preksha/MIXED_SIGNAL_VALIDATION/.venv/bin/python voltage_regulator/regulator_characterization.py
+RETURN CODE: 0
+
+STDOUT:
+
+VOLTAGE REGULATOR CHARACTERIZATION
+=============================================
+
+CHARACTERIZATION RESULTS
+---------------------------------------------
+data_type: BEHAVIORAL_NGSPICE_SIMULATION
+nominal_output_voltage_V: 3.3
+input_voltage_range_V: [4.5, 5.5]
+load_current_range_A: [0.05, 0.25]
+output_resistance_ohm: 0.1
+output_capacitance_F: 0.0001
+line_regulation_V_per_V: 0.019939999999999625
+line_regulation_mV_per_V: 19.939999999999625
+load_regulation_V_per_A: -0.09910000000000085
+load_regulation_mV_per_A: -99.10000000000085
+transient_final_voltage_V: 3.295007560000001
+transient_baseline_voltage_V: 3.295007560000002
+transient_minimum_voltage_V: 3.27503782
+transient_maximum_voltage_V: 3.29500756
+transient_peak_to_peak_V: 0.019969740000001845
+transient_droop_mV: 19.969740000001845
+recovery_time_s: 4.819999999999998e-05
+
+Generated regulator reports:
+regulator_line_regulation.csv (92 bytes)
+regulator_line_regulation.png (60131 bytes)
+regulator_load_regulation.csv (134 bytes)
+regulator_load_regulation.png (66589 bytes)
+regulator_summary.csv (663 bytes)
+regulator_summary.json (843 bytes)
+regulator_transient.cir (370 bytes)
+regulator_transient.csv (127269 bytes)
+regulator_transient.dat (198660 bytes)
+regulator_transient.png (51081 bytes)
+
+STDERR:
+

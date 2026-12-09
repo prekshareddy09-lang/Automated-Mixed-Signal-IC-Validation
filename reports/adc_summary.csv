@@ -1,0 +1,2 @@
+data_type,resolution_bits,reference_voltage_V,number_of_codes,ideal_LSB_uV,quantization_RMS_uV,offset_error_V,offset_error_LSB,gain_error_V,gain_error_LSB,maximum_absolute_INL_LSB,maximum_absolute_DNL_LSB,monotonic,missing_code_count
+SYNTHETIC_SIMULATION,12,0.75,4096,183.10546875,52.85799583645256,3.6621093750000005e-05,0.20000000000000004,-9.1552734375e-05,-0.5,0.09999997055759498,0.2999999999998788,True,0

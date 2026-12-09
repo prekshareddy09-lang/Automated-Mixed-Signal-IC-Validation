@@ -1,0 +1,17 @@
+
+* Behavioral 3.3 V regulator characterization
+VINPUT in 0 DC 5.0
+BREG reg 0 V = {3.3 + 0.02*(V(in)-5.0)}
+RREG reg out 0.1
+COUT out 0 0.0001
+RLOAD out 0 32.99999999999999
+
+.control
+set noaskquit
+
+op
+print v(out)
+
+quit
+.endc
+.end

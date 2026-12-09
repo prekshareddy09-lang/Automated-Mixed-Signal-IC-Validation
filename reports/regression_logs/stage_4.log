@@ -1,0 +1,48 @@
+COMMAND: /home/preksha/MIXED_SIGNAL_VALIDATION/.venv/bin/python -m pytest -v
+RETURN CODE: 0
+
+STDOUT:
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /home/preksha/MIXED_SIGNAL_VALIDATION/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/preksha/MIXED_SIGNAL_VALIDATION
+collecting ... collected 33 items
+
+tests/test_adc_model.py::test_resolution PASSED                          [  3%]
+tests/test_adc_model.py::test_lsb PASSED                                 [  6%]
+tests/test_adc_model.py::test_zero_input PASSED                          [  9%]
+tests/test_adc_model.py::test_midscale PASSED                            [ 12%]
+tests/test_adc_model.py::test_full_scale PASSED                          [ 15%]
+tests/test_adc_model.py::test_array_conversion PASSED                    [ 18%]
+tests/test_adc_model.py::test_quantization_rms PASSED                    [ 21%]
+tests/test_adc_model.py::test_invalid_input[-0.01] PASSED                [ 24%]
+tests/test_adc_model.py::test_invalid_input[0.76] PASSED                 [ 27%]
+tests/test_adc_model.py::test_invalid_input[nan] PASSED                  [ 30%]
+tests/test_adc_model.py::test_invalid_input[inf] PASSED                  [ 33%]
+tests/test_adc_model.py::test_invalid_configuration PASSED               [ 36%]
+tests/test_adc_model.py::test_ideal_characterization PASSED              [ 39%]
+tests/test_adc_model.py::test_offset_detection PASSED                    [ 42%]
+tests/test_adc_model.py::test_gain_detection PASSED                      [ 45%]
+tests/test_adc_model.py::test_dnl_inl_detection PASSED                   [ 48%]
+tests/test_adc_model.py::test_reject_non_monotonic_transitions PASSED    [ 51%]
+tests/test_adc_model.py::test_reject_wrong_transition_count PASSED       [ 54%]
+tests/test_adc_model.py::test_reject_out_of_range_transitions PASSED     [ 57%]
+tests/test_instrumentation.py::test_simulated_dmm_identity PASSED        [ 60%]
+tests/test_instrumentation.py::test_simulated_scope_identity PASSED      [ 63%]
+tests/test_instrumentation.py::test_dmm_voltage_measurement PASSED       [ 66%]
+tests/test_instrumentation.py::test_scope_frequency_measurement PASSED   [ 69%]
+tests/test_instrumentation.py::test_invalid_instrument_type PASSED       [ 72%]
+tests/test_instrumentation.py::test_unsupported_scpi_command PASSED      [ 75%]
+tests/test_instrumentation.py::test_closed_instrument_rejects_query PASSED [ 78%]
+tests/test_instrumentation.py::test_automation_returns_four_measurements PASSED [ 81%]
+tests/test_regulator_characterization.py::test_line_regulation_calculation PASSED [ 84%]
+tests/test_regulator_characterization.py::test_load_regulation_calculation PASSED [ 87%]
+tests/test_regulator_characterization.py::test_extract_operating_voltage PASSED [ 90%]
+tests/test_regulator_characterization.py::test_extract_operating_voltage_rejects_missing_value PASSED [ 93%]
+tests/test_regulator_characterization.py::test_netlist_contains_regulator_model PASSED [ 96%]
+tests/test_regulator_characterization.py::test_transient_netlist_contains_load_step PASSED [100%]
+
+============================== 33 passed in 0.57s ==============================
+
+STDERR:
+

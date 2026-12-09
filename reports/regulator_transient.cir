@@ -1,0 +1,20 @@
+
+* Behavioral 3.3 V regulator characterization
+VINPUT in 0 DC 5.0
+BREG reg 0 V = {3.3 + 0.02*(V(in)-5.0)}
+RREG reg out 0.1
+COUT out 0 0.0001
+RLOAD out 0 65.99999999999999
+
+ILOAD out 0 PULSE(0 0.20 1m 1u 1u 2m 10m)
+
+.control
+set noaskquit
+
+tran 1u 6m
+set wr_singlescale
+wrdata /home/preksha/MIXED_SIGNAL_VALIDATION/reports/regulator_transient.dat v(out)
+
+quit
+.endc
+.end

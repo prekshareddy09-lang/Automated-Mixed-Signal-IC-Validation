@@ -1,0 +1,36 @@
+{
+    "project": "Automated Mixed-Signal IC Characterization and Silicon Validation Framework",
+    "execution_type": "SIMULATION_AND_SOFTWARE_REGRESSION",
+    "timestamp_utc": "2026-12-09T20:36:50.157620+00:00",
+    "total_stages": 4,
+    "completed_stages": 4,
+    "passed_stages": 4,
+    "failed_stages": 0,
+    "overall_status": "PASS",
+    "stages": [
+        {
+            "stage": "ADC characterization",
+            "status": "PASS",
+            "return_code": 0,
+            "log_file": "reports/regression_logs/stage_1.log"
+        },
+        {
+            "stage": "Regulator characterization",
+            "status": "PASS",
+            "return_code": 0,
+            "log_file": "reports/regression_logs/stage_2.log"
+        },
+        {
+            "stage": "Instrument automation",
+            "status": "PASS",
+            "return_code": 0,
+            "log_file": "reports/regression_logs/stage_3.log"
+        },
+        {
+            "stage": "Automated test suite",
+            "status": "PASS",
+            "return_code": 0,
+            "log_file": "reports/regression_logs/stage_4.log"
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "data_type": "SYNTHETIC_SIMULATION",
+    "resolution_bits": 12,
+    "reference_voltage_V": 0.75,
+    "number_of_codes": 4096,
+    "ideal_LSB_uV": 183.10546875,
+    "quantization_RMS_uV": 52.85799583645256,
+    "offset_error_V": 3.6621093750000005e-05,
+    "offset_error_LSB": 0.20000000000000004,
+    "gain_error_V": -9.1552734375e-05,
+    "gain_error_LSB": -0.5,
+    "maximum_absolute_INL_LSB": 0.09999997055759498,
+    "maximum_absolute_DNL_LSB": 0.2999999999998788,
+    "monotonic": true,
+    "missing_code_count": 0
+}

@@ -1,0 +1,46 @@
+{
+    "data_type": "SIMULATED_INSTRUMENT_MEASUREMENTS",
+    "measurement_count": 4,
+    "instruments": [
+        "DMM",
+        "SCOPE"
+    ],
+    "measurements": [
+        {
+            "timestamp_utc": "2026-12-09T20:36:49.226829+00:00",
+            "instrument": "DMM",
+            "instrument_id": "OPENAI,SIMULATED_DMM,001,1.0",
+            "measurement": "Voltage",
+            "scpi_command": "MEAS:VOLT?",
+            "value": 3.2985,
+            "unit": "V"
+        },
+        {
+            "timestamp_utc": "2026-12-09T20:36:49.226846+00:00",
+            "instrument": "DMM",
+            "instrument_id": "OPENAI,SIMULATED_DMM,001,1.0",
+            "measurement": "Current",
+            "scpi_command": "MEAS:CURR?",
+            "value": 0.102,
+            "unit": "A"
+        },
+        {
+            "timestamp_utc": "2026-12-09T20:36:49.226851+00:00",
+            "instrument": "SCOPE",
+            "instrument_id": "OPENAI,SIMULATED_SCOPE,001,1.0",
+            "measurement": "Frequency",
+            "scpi_command": "MEAS:FREQ?",
+            "value": 1000000.0,
+            "unit": "Hz"
+        },
+        {
+            "timestamp_utc": "2026-12-09T20:36:49.226853+00:00",
+            "instrument": "SCOPE",
+            "instrument_id": "OPENAI,SIMULATED_SCOPE,001,1.0",
+            "measurement": "Peak-to-peak voltage",
+            "scpi_command": "MEAS:VPP?",
+            "value": 0.25,
+            "unit": "V"
+        }
+    ]
+}

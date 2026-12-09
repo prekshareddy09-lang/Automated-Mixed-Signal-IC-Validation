@@ -1,0 +1,19 @@
+COMMAND: /home/preksha/MIXED_SIGNAL_VALIDATION/.venv/bin/python instrumentation/run_instrument_automation.py
+RETURN CODE: 0
+
+STDOUT:
+
+INSTRUMENT AUTOMATION COMPLETED
+=============================================
+instrument          measurement        value unit
+       DMM              Voltage       3.2985    V
+       DMM              Current       0.1020    A
+     SCOPE            Frequency 1000000.0000   Hz
+     SCOPE Peak-to-peak voltage       0.2500    V
+
+Generated reports:
+reports/instrument_measurements.csv
+reports/instrument_summary.json
+
+STDERR:
+
