@@ -67,3 +67,14 @@ The regression runner executes all modules and their tests.
 
 The framework demonstrates software-based characterization,
 simulation, measurement automation architecture, and regression QA.
+
+## Advanced ADC characterization
+
+The advanced ADC model introduces configurable offset, gain, nonlinear
+transition behavior and reproducible noise. It calculates DNL, endpoint-fit
+INL, missing codes and monotonicity, and compares results against configurable
+specification limits.
+
+The model uses synthetic transition-level data. It is intended for software
+validation and characterization workflow development, not as a replacement
+for physical ADC measurements.

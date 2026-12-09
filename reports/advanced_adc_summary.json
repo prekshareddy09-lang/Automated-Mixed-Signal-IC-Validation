@@ -1,0 +1,45 @@
+{
+    "configuration": {
+        "resolution_bits": 12,
+        "reference_voltage": 0.75,
+        "offset_error_lsb": 0.2,
+        "gain_error_lsb": -0.5,
+        "nonlinearity_amplitude_lsb": 0.15,
+        "noise_rms_lsb": 0.03,
+        "random_seed": 42
+    },
+    "specification_limits": {
+        "max_abs_offset_lsb": 1.0,
+        "max_abs_gain_lsb": 1.0,
+        "max_abs_dnl_lsb": 1.0,
+        "max_abs_inl_lsb": 2.0,
+        "max_noise_rms_lsb": 0.5
+    },
+    "results": {
+        "data_type": "SYNTHETIC_NON_IDEAL_ADC_SIMULATION",
+        "resolution_bits": 12,
+        "reference_voltage_V": 0.75,
+        "number_of_codes": 4096,
+        "ideal_LSB_uV": 183.10546875,
+        "offset_error_LSB": 0.20970973099820034,
+        "gain_error_LSB": -0.4937193027147244,
+        "noise_rms_LSB": 0.02992117569205944,
+        "noise_rms_uV": 5.478730900645649,
+        "maximum_absolute_DNL_LSB": 0.2840095717165241,
+        "minimum_DNL_LSB": -0.14058363747183955,
+        "maximum_DNL_LSB": 0.2840095717165241,
+        "maximum_absolute_INL_LSB": 0.2620694554658864,
+        "missing_code_count": 0,
+        "monotonic": true,
+        "specification_checks": {
+            "offset": true,
+            "gain": true,
+            "DNL": true,
+            "INL": true,
+            "noise": true,
+            "monotonicity": true,
+            "missing_codes": true
+        },
+        "overall_status": "PASS"
+    }
+}

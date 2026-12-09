@@ -24,6 +24,9 @@ STAGES = [
     ("Embedded C ADC driver", [
         "bash", "embedded_c/run_tests.sh"
     ]),
+    ("Advanced ADC characterization", [
+        sys.executable, "scripts/run_advanced_adc_characterization.py"
+    ]),
     ("Python automated test suite", [
         sys.executable, "-m", "pytest", "-v"
     ]),

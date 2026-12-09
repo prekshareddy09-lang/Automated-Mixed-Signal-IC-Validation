@@ -40,3 +40,30 @@ Generated CSV, JSON, and PNG files are stored in `reports/`.
 Regression execution logs are stored in `reports/regression_logs/`.
 
 See `docs/PROJECT_OVERVIEW.md` for project scope and limitations.
+
+## Advanced ADC characterization
+
+The advanced ADC module models configurable non-ideal behavior using
+synthetic transition-level data.
+
+Supported parameters:
+
+- ADC resolution and reference voltage.
+- Offset and gain error.
+- Harmonic transition nonlinearity.
+- Reproducible input-referred noise.
+- DNL and endpoint-fit INL.
+- Missing-code and monotonicity checks.
+- Configurable specification limits and automatic PASS/FAIL.
+
+Run independently:
+
+```bash
+python scripts/run_advanced_adc_characterization.py
+```
+
+Generated files include advanced ADC summary JSON, transition-level CSV,
+DNL CSV, INL CSV and a linearity plot.
+
+All advanced ADC transition data are synthetic simulation results.
+They are not physical ADC measurements.
