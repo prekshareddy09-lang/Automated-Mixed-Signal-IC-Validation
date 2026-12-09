@@ -54,7 +54,7 @@ tests/test_regulator_characterization.py::test_extract_operating_voltage_rejects
 tests/test_regulator_characterization.py::test_netlist_contains_regulator_model PASSED [ 97%]
 tests/test_regulator_characterization.py::test_transient_netlist_contains_load_step PASSED [100%]
 
-============================== 45 passed in 0.89s ==============================
+============================== 45 passed in 0.85s ==============================
 
 STDERR:
 
