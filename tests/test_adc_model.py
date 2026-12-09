@@ -107,3 +107,18 @@ def test_reject_out_of_range_transitions(adc):
     transitions[0] = 0.0
     with pytest.raises(ValueError):
         adc.characterize(transitions)
+
+
+def test_quantize_returns_quantized_voltage():
+    adc = ADCModel(bits=4, vref=1.0)
+    result = adc.quantize(0.3)
+    assert float(result) == pytest.approx(0.25)
+
+
+def test_characterize_rejects_nonfinite_transitions():
+    adc = ADCModel(bits=4, vref=1.0)
+    transitions = adc.ideal_transitions()
+    transitions[3] = float("nan")
+
+    with pytest.raises(ValueError, match="finite"):
+        adc.characterize(transitions)

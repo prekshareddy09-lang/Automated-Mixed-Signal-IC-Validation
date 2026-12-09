@@ -54,3 +54,48 @@ def test_distortion_reduces_sndr():
 def test_invalid_inputs_rejected(codes, bits, fundamental):
     with pytest.raises(ValueError):
         analyze_adc_spectrum(codes, bits, fundamental)
+
+
+def test_spectral_analysis_rejects_invalid_bits():
+    with pytest.raises(ValueError, match="bits"):
+        analyze_adc_spectrum(np.arange(64), 1, 5)
+
+
+def test_spectral_analysis_rejects_boolean_fundamental_bin():
+    with pytest.raises(ValueError, match="fundamental_bin"):
+        analyze_adc_spectrum(np.arange(64), 12, True)
+
+
+def test_spectral_analysis_rejects_invalid_harmonic_count():
+    with pytest.raises(ValueError, match="harmonic_count"):
+        analyze_adc_spectrum(np.arange(64), 12, 5, 0)
+
+
+def test_spectral_analysis_rejects_fractional_codes():
+    codes = np.arange(64, dtype=float)
+    codes[10] += 0.25
+
+    with pytest.raises(ValueError, match="integer-valued"):
+        analyze_adc_spectrum(codes, 12, 5)
+
+
+def test_spectral_analysis_rejects_zero_fundamental_power():
+    codes = np.full(64, 100.0)
+
+    with pytest.raises(ValueError, match="Fundamental signal power"):
+        analyze_adc_spectrum(codes, 12, 5)
+
+
+def test_spectral_analysis_folds_harmonics_above_nyquist():
+    sample_count = 64
+    index = np.arange(sample_count)
+    codes = np.round(
+        2048 + 1000 * np.sin(2 * np.pi * 5 * index / sample_count)
+    )
+
+    result = analyze_adc_spectrum(
+        codes, bits=12, fundamental_bin=5, harmonic_count=7
+    )
+
+    assert result["sample_count"] == sample_count
+    assert result["harmonic_count"] == 7

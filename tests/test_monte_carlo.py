@@ -1,3 +1,4 @@
+import pytest
 import json
 import numpy as np
 from voltage_regulator import monte_carlo as mc
@@ -37,3 +38,22 @@ def test_reports_are_generated(tmp_path, monkeypatch):
     assert (tmp_path / "regulator_monte_carlo_histogram.png").exists()
     data = json.loads((tmp_path / "regulator_monte_carlo_summary.json").read_text())
     assert data["trials"] == 1000
+
+
+def test_nonpositive_resistance_is_rejected(monkeypatch):
+    class FakeRNG:
+        def normal(self, mean, sigma, size):
+            if mean == 0:
+                return np.zeros(size)
+            if mean == mc.RESISTANCE_NOMINAL_OHM:
+                return np.full(size, -0.01)
+            if mean == mc.LINE_COEFFICIENT_NOMINAL:
+                return np.full(size, mean)
+            return np.full(size, mc.VIN_NOMINAL)
+
+    monkeypatch.setattr(
+        mc.np.random, "default_rng", lambda seed: FakeRNG()
+    )
+
+    with pytest.raises(RuntimeError, match="Non-positive resistance"):
+        mc.run_monte_carlo()

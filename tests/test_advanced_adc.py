@@ -103,3 +103,21 @@ def test_reports_are_generated(tmp_path):
     assert (tmp_path / "advanced_adc_inl.csv").exists()
     assert (tmp_path / "advanced_adc_transition_levels.csv").exists()
     assert (tmp_path / "advanced_adc_linearity.png").exists()
+
+
+def test_negative_nonlinearity_amplitude_rejected():
+    config = ADCConfig(nonlinearity_amplitude_lsb=-0.1)
+    with pytest.raises(ValueError, match="Nonlinearity amplitude"):
+        AdvancedADC(config)
+
+
+def test_nonfinite_offset_rejected():
+    config = ADCConfig(offset_error_lsb=float("nan"))
+    with pytest.raises(ValueError, match="Offset error"):
+        AdvancedADC(config)
+
+
+def test_nonfinite_gain_rejected():
+    config = ADCConfig(gain_error_lsb=float("inf"))
+    with pytest.raises(ValueError, match="Gain error"):
+        AdvancedADC(config)
