@@ -1,0 +1,30 @@
+{
+    "data_type": "BEHAVIORAL_MODELED_PVT_ANALYSIS",
+    "total_conditions": 27,
+    "passed_conditions": 27,
+    "failed_conditions": 0,
+    "minimum_output_voltage_V": 3.2428609999999995,
+    "maximum_output_voltage_V": 3.3287014999999998,
+    "output_acceptance_window_V": [
+        3.2,
+        3.4
+    ],
+    "load_current_A": 0.1,
+    "process_corners": [
+        "FAST",
+        "TYPICAL",
+        "SLOW"
+    ],
+    "input_voltage_corners_V": [
+        4.5,
+        5.0,
+        5.5
+    ],
+    "temperature_corners_C": [
+        -40.0,
+        27.0,
+        125.0
+    ],
+    "overall_status": "PASS",
+    "model_limitation": "Illustrative behavioral model; not foundry PDK, transistor-level, or measured silicon characterization."
+}

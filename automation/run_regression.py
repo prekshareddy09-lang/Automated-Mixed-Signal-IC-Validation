@@ -30,6 +30,9 @@ STAGES = [
     ("ADC spectral characterization", [
         sys.executable, "scripts/run_adc_spectral_analysis.py"
     ]),
+    ("Regulator PVT corner analysis", [
+        sys.executable, "-m", "voltage_regulator.pvt_analysis"
+    ]),
     ("Python automated test suite", [
         sys.executable, "-m", "pytest", "-v"
     ]),
