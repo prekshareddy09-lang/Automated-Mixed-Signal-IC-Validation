@@ -380,3 +380,20 @@ See [`docs/PROJECT_OVERVIEW.md`](docs/PROJECT_OVERVIEW.md) for the project objec
 Developed as a mixed-signal characterization and validation automation portfolio project.
 
 **Focus areas:** ADC characterization, analog validation workflows, SCPI instrumentation, embedded C, Python automation and regression testing.
+
+---
+
+## 🏆 Test Coverage
+
+![Coverage](https://img.shields.io/badge/Statement_Coverage-100%25-brightgreen?style=for-the-badge) ![Tests](https://img.shields.io/badge/Tests-121_Passed-success?style=for-the-badge)
+
+| Metric | Result |
+|---|---:|
+| Tests passed | **121** |
+| Statements measured | **712** |
+| Statements covered | **712** |
+| Missed statements | **0** |
+| Statement coverage | **100%** |
+
+*Verified using pytest and Coverage.py. This is statement coverage, not branch coverage.*
+
