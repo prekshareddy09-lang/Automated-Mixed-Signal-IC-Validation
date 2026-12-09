@@ -1,4 +1,4 @@
-"""Automated instrument measurement and report generation."""
+"""Enhanced automated SCPI instrument measurement and report generation."""
 
 import argparse
 import json
@@ -47,23 +47,31 @@ def run_automation(dmm, scope):
             value = read_measurement(instrument, command)
 
             results.append({
-                "timestamp_utc": datetime.now(
-                    timezone.utc
-                ).isoformat(),
+                "timestamp_utc": datetime.now(timezone.utc).isoformat(),
                 "instrument": name,
                 "instrument_id": identity,
+                "connection_status": "CONNECTED",
                 "measurement": measurement,
                 "scpi_command": command,
                 "value": value,
                 "unit": unit,
             })
 
+        try:
+            error_status = instrument.check_error()
+        except Exception as exc:
+            error_status = f"ERROR_QUERY_UNAVAILABLE: {exc}"
+
+        for item in results:
+            if item["instrument"] == name:
+                item["instrument_error_status"] = error_status
+
     return results
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Automated SCPI instrument characterization"
+        description="Enhanced automated SCPI instrument characterization"
     )
     parser.add_argument(
         "--dmm-resource",
@@ -73,39 +81,72 @@ def main():
         "--scope-resource",
         help="PyVISA resource, e.g. TCPIP0::...::INSTR",
     )
+    parser.add_argument(
+        "--timeout-ms",
+        type=int,
+        default=5000,
+        help="Instrument communication timeout in milliseconds",
+    )
     args = parser.parse_args()
 
-    dmm = create_instrument("DMM", args.dmm_resource)
-    scope = create_instrument("SCOPE", args.scope_resource)
+    if args.timeout_ms <= 0:
+        parser.error("--timeout-ms must be a positive integer")
+
+    dmm = None
+    scope = None
 
     try:
+        dmm = create_instrument(
+            "DMM", args.dmm_resource, args.timeout_ms
+        )
+        scope = create_instrument(
+            "SCOPE", args.scope_resource, args.timeout_ms
+        )
+
         results = run_automation(dmm, scope)
+
     finally:
-        dmm.close()
-        scope.close()
+        if scope is not None:
+            scope.close()
+        if dmm is not None:
+            dmm.close()
 
     df = pd.DataFrame(results)
     df.to_csv(REPORTS / "instrument_measurements.csv", index=False)
 
+    if args.dmm_resource and args.scope_resource:
+        data_type = "REAL_INSTRUMENT_MEASUREMENTS"
+    elif args.dmm_resource or args.scope_resource:
+        data_type = "MIXED_SIMULATED_AND_REAL_INSTRUMENT_MEASUREMENTS"
+    else:
+        data_type = "SIMULATED_INSTRUMENT_MEASUREMENTS"
+
     summary = {
-        "data_type": (
-            "REAL_INSTRUMENT_MEASUREMENTS"
-            if args.dmm_resource or args.scope_resource
-            else "SIMULATED_INSTRUMENT_MEASUREMENTS"
-        ),
+        "data_type": data_type,
         "measurement_count": len(results),
+        "timeout_ms": args.timeout_ms,
         "instruments": sorted(df["instrument"].unique().tolist()),
+        "connection_status": "COMPLETED",
         "measurements": results,
+        "model_limitation": (
+            "Default readings are simulated. Real instrument operation "
+            "requires compatible SCPI hardware, PyVISA resources, and "
+            "instrument-specific command support."
+        ),
     }
 
     with open(REPORTS / "instrument_summary.json", "w") as file:
         json.dump(summary, file, indent=4)
 
-    print("\nINSTRUMENT AUTOMATION COMPLETED")
-    print("=" * 45)
-    print(df[["instrument", "measurement", "value", "unit"]].to_string(
-        index=False
-    ))
+    print("\nENHANCED INSTRUMENT AUTOMATION COMPLETED")
+    print("=" * 50)
+    print(f"Data mode: {data_type}")
+    print(f"Timeout: {args.timeout_ms} ms")
+    print(df[[
+        "instrument", "instrument_id", "measurement",
+        "value", "unit", "connection_status"
+    ]].to_string(index=False))
+
     print("\nGenerated reports:")
     print("reports/instrument_measurements.csv")
     print("reports/instrument_summary.json")

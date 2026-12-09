@@ -66,3 +66,27 @@ def test_automation_returns_four_measurements():
     finally:
         dmm.close()
         scope.close()
+
+
+def test_instrument_timeout_configuration():
+    dmm = create_instrument("DMM", timeout_ms=2000)
+    assert dmm.timeout_ms == 2000
+    dmm.close()
+
+
+def test_invalid_timeout_rejected():
+    with pytest.raises(ValueError):
+        create_instrument("DMM", timeout_ms=0)
+
+
+def test_scpi_error_queue():
+    dmm = create_instrument("DMM")
+    assert dmm.check_error() == '0,"No error"'
+    dmm.close()
+
+
+def test_simulated_write_history():
+    dmm = SimulatedInstrument("DMM")
+    dmm.write("CONF:VOLT:DC")
+    assert "CONF:VOLT:DC" in dmm.write_history
+    dmm.close()
