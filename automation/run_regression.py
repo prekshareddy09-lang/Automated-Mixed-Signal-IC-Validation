@@ -21,7 +21,10 @@ STAGES = [
     ("Instrument automation", [
         sys.executable, "instrumentation/run_instrument_automation.py"
     ]),
-    ("Automated test suite", [
+    ("Embedded C ADC driver", [
+        "bash", "embedded_c/run_tests.sh"
+    ]),
+    ("Python automated test suite", [
         sys.executable, "-m", "pytest", "-v"
     ]),
 ]
@@ -36,38 +39,49 @@ def main():
     for index, (stage, command) in enumerate(STAGES, start=1):
         print(f"\n[{index}/{len(STAGES)}] Running: {stage}")
 
-        process = subprocess.run(
-            command,
-            cwd=ROOT,
-            capture_output=True,
-            text=True,
-            timeout=180,
-        )
+        try:
+            process = subprocess.run(
+                command,
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                timeout=180,
+                check=False,
+            )
+
+            return_code = process.returncode
+            stdout = process.stdout
+            stderr = process.stderr
+
+        except subprocess.TimeoutExpired as error:
+            return_code = 124
+            stdout = error.stdout or ""
+            stderr = (error.stderr or "") + "\nStage timed out."
 
         log_text = (
             f"COMMAND: {' '.join(command)}\n"
-            f"RETURN CODE: {process.returncode}\n\n"
-            f"STDOUT:\n{process.stdout}\n"
-            f"STDERR:\n{process.stderr}\n"
+            f"RETURN CODE: {return_code}\n\n"
+            f"STDOUT:\n{stdout}\n"
+            f"STDERR:\n{stderr}\n"
         )
 
         log_path = LOGS / f"stage_{index}.log"
         log_path.write_text(log_text)
 
-        passed = process.returncode == 0
+        passed = return_code == 0
 
         results.append({
             "stage": stage,
             "status": "PASS" if passed else "FAIL",
-            "return_code": process.returncode,
+            "return_code": return_code,
             "log_file": str(log_path.relative_to(ROOT)),
         })
 
         print(f"Status: {'PASS' if passed else 'FAIL'}")
 
         if not passed:
-            print(process.stdout[-3000:])
-            print(process.stderr[-3000:])
+            print(stdout[-3000:])
+            print(stderr[-3000:])
             break
 
     passed_count = sum(
@@ -75,7 +89,10 @@ def main():
     )
 
     summary = {
-        "project": "Automated Mixed-Signal IC Characterization and Silicon Validation Framework",
+        "project": (
+            "Automated Mixed-Signal IC Characterization "
+            "and Silicon Validation Framework"
+        ),
         "execution_type": "SIMULATION_AND_SOFTWARE_REGRESSION",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "total_stages": len(STAGES),

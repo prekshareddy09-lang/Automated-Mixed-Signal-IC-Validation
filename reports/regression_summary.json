@@ -1,10 +1,10 @@
 {
     "project": "Automated Mixed-Signal IC Characterization and Silicon Validation Framework",
     "execution_type": "SIMULATION_AND_SOFTWARE_REGRESSION",
-    "timestamp_utc": "2026-12-09T20:36:50.157620+00:00",
-    "total_stages": 4,
-    "completed_stages": 4,
-    "passed_stages": 4,
+    "timestamp_utc": "2026-12-09T20:41:42.377477+00:00",
+    "total_stages": 5,
+    "completed_stages": 5,
+    "passed_stages": 5,
     "failed_stages": 0,
     "overall_status": "PASS",
     "stages": [
@@ -27,10 +27,16 @@
             "log_file": "reports/regression_logs/stage_3.log"
         },
         {
-            "stage": "Automated test suite",
+            "stage": "Embedded C ADC driver",
             "status": "PASS",
             "return_code": 0,
             "log_file": "reports/regression_logs/stage_4.log"
+        },
+        {
+            "stage": "Python automated test suite",
+            "status": "PASS",
+            "return_code": 0,
+            "log_file": "reports/regression_logs/stage_5.log"
         }
     ]
 }
