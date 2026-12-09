@@ -1,74 +1,41 @@
-COMMAND: /home/preksha/MIXED_SIGNAL_VALIDATION/.venv/bin/python -m pytest -v
+COMMAND: /home/preksha/MIXED_SIGNAL_VALIDATION/.venv/bin/python -m voltage_regulator.monte_carlo
 RETURN CODE: 0
 
 STDOUT:
-============================= test session starts ==============================
-platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /home/preksha/MIXED_SIGNAL_VALIDATION/.venv/bin/python
-cachedir: .pytest_cache
-rootdir: /home/preksha/MIXED_SIGNAL_VALIDATION
-collecting ... collected 59 items
-
-tests/test_adc_model.py::test_resolution PASSED                          [  1%]
-tests/test_adc_model.py::test_lsb PASSED                                 [  3%]
-tests/test_adc_model.py::test_zero_input PASSED                          [  5%]
-tests/test_adc_model.py::test_midscale PASSED                            [  6%]
-tests/test_adc_model.py::test_full_scale PASSED                          [  8%]
-tests/test_adc_model.py::test_array_conversion PASSED                    [ 10%]
-tests/test_adc_model.py::test_quantization_rms PASSED                    [ 11%]
-tests/test_adc_model.py::test_invalid_input[-0.01] PASSED                [ 13%]
-tests/test_adc_model.py::test_invalid_input[0.76] PASSED                 [ 15%]
-tests/test_adc_model.py::test_invalid_input[nan] PASSED                  [ 16%]
-tests/test_adc_model.py::test_invalid_input[inf] PASSED                  [ 18%]
-tests/test_adc_model.py::test_invalid_configuration PASSED               [ 20%]
-tests/test_adc_model.py::test_ideal_characterization PASSED              [ 22%]
-tests/test_adc_model.py::test_offset_detection PASSED                    [ 23%]
-tests/test_adc_model.py::test_gain_detection PASSED                      [ 25%]
-tests/test_adc_model.py::test_dnl_inl_detection PASSED                   [ 27%]
-tests/test_adc_model.py::test_reject_non_monotonic_transitions PASSED    [ 28%]
-tests/test_adc_model.py::test_reject_wrong_transition_count PASSED       [ 30%]
-tests/test_adc_model.py::test_reject_out_of_range_transitions PASSED     [ 32%]
-tests/test_advanced_adc.py::test_default_adc_configuration PASSED        [ 33%]
-tests/test_advanced_adc.py::test_transition_count PASSED                 [ 35%]
-tests/test_advanced_adc.py::test_default_simulation_is_reproducible PASSED [ 37%]
-tests/test_advanced_adc.py::test_default_adc_passes_specifications PASSED [ 38%]
-tests/test_advanced_adc.py::test_offset_error_is_detected PASSED         [ 40%]
-tests/test_advanced_adc.py::test_noise_limit_is_enforced PASSED          [ 42%]
-tests/test_advanced_adc.py::test_custom_specification_limits PASSED      [ 44%]
-tests/test_advanced_adc.py::test_invalid_resolution_rejected PASSED      [ 45%]
-tests/test_advanced_adc.py::test_invalid_reference_rejected PASSED       [ 47%]
-tests/test_advanced_adc.py::test_negative_noise_rejected PASSED          [ 49%]
-tests/test_advanced_adc.py::test_missing_codes_and_monotonicity_reported PASSED [ 50%]
-tests/test_advanced_adc.py::test_reports_are_generated PASSED            [ 52%]
-tests/test_instrumentation.py::test_simulated_dmm_identity PASSED        [ 54%]
-tests/test_instrumentation.py::test_simulated_scope_identity PASSED      [ 55%]
-tests/test_instrumentation.py::test_dmm_voltage_measurement PASSED       [ 57%]
-tests/test_instrumentation.py::test_scope_frequency_measurement PASSED   [ 59%]
-tests/test_instrumentation.py::test_invalid_instrument_type PASSED       [ 61%]
-tests/test_instrumentation.py::test_unsupported_scpi_command PASSED      [ 62%]
-tests/test_instrumentation.py::test_closed_instrument_rejects_query PASSED [ 64%]
-tests/test_instrumentation.py::test_automation_returns_four_measurements PASSED [ 66%]
-tests/test_pvt_analysis.py::test_all_27_pvt_combinations PASSED          [ 67%]
-tests/test_pvt_analysis.py::test_nominal_corner_output PASSED            [ 69%]
-tests/test_pvt_analysis.py::test_all_corner_outputs_are_finite PASSED    [ 71%]
-tests/test_pvt_analysis.py::test_corner_metadata PASSED                  [ 72%]
-tests/test_pvt_analysis.py::test_pvt_report_generation PASSED            [ 74%]
-tests/test_regulator_characterization.py::test_line_regulation_calculation PASSED [ 76%]
-tests/test_regulator_characterization.py::test_load_regulation_calculation PASSED [ 77%]
-tests/test_regulator_characterization.py::test_extract_operating_voltage PASSED [ 79%]
-tests/test_regulator_characterization.py::test_extract_operating_voltage_rejects_missing_value PASSED [ 81%]
-tests/test_regulator_characterization.py::test_netlist_contains_regulator_model PASSED [ 83%]
-tests/test_regulator_characterization.py::test_transient_netlist_contains_load_step PASSED [ 84%]
-tests/test_spectral_analysis.py::test_spectral_metrics_are_returned PASSED [ 86%]
-tests/test_spectral_analysis.py::test_ideal_adc_enob_is_reasonable PASSED [ 88%]
-tests/test_spectral_analysis.py::test_snr_not_less_than_sndr PASSED      [ 89%]
-tests/test_spectral_analysis.py::test_distortion_reduces_sndr PASSED     [ 91%]
-tests/test_spectral_analysis.py::test_invalid_inputs_rejected[codes0-12-1] PASSED [ 93%]
-tests/test_spectral_analysis.py::test_invalid_inputs_rejected[codes1-12-1] PASSED [ 94%]
-tests/test_spectral_analysis.py::test_invalid_inputs_rejected[codes2-12-3] PASSED [ 96%]
-tests/test_spectral_analysis.py::test_invalid_inputs_rejected[codes3-12-3] PASSED [ 98%]
-tests/test_spectral_analysis.py::test_invalid_inputs_rejected[codes4-12-0] PASSED [100%]
-
-============================== 59 passed in 0.93s ==============================
+{
+    "data_type": "SYNTHETIC_BEHAVIORAL_MONTE_CARLO",
+    "trials": 1000,
+    "random_seed": 42,
+    "nominal_input_voltage_V": 5.0,
+    "input_voltage_sigma_V": 0.05,
+    "nominal_load_current_A": 0.1,
+    "temperature_C": 27.0,
+    "mean_output_voltage_V": 3.2898967377452495,
+    "standard_deviation_V": 0.005082151817129949,
+    "minimum_output_voltage_V": 3.270715015321914,
+    "maximum_output_voltage_V": 3.3066637712166145,
+    "percentile_1_V": 3.278014737618036,
+    "percentile_50_V": 3.290010236611613,
+    "percentile_99_V": 3.3013887027547297,
+    "acceptance_window_V": [
+        3.2,
+        3.4
+    ],
+    "passed_trials": 1000,
+    "failed_trials": 0,
+    "yield_percent": 100.0,
+    "model_variations": {
+        "reference_offset_sigma_V": 0.005,
+        "resistance_sigma_fraction": 0.05,
+        "line_coefficient_sigma_fraction": 0.05,
+        "input_voltage_sigma_V": 0.05
+    },
+    "model_limitation": "Illustrative synthetic distributions; not measured process statistics, foundry Monte Carlo, or silicon characterization."
+}
+Generated Monte Carlo reports:
+reports/regulator_monte_carlo_results.csv
+reports/regulator_monte_carlo_summary.json
+reports/regulator_monte_carlo_histogram.png
 
 STDERR:
 

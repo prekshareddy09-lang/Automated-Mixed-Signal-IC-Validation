@@ -33,6 +33,9 @@ STAGES = [
     ("Regulator PVT corner analysis", [
         sys.executable, "-m", "voltage_regulator.pvt_analysis"
     ]),
+    ("Regulator Monte Carlo analysis", [
+        sys.executable, "-m", "voltage_regulator.monte_carlo"
+    ]),
     ("Python automated test suite", [
         sys.executable, "-m", "pytest", "-v"
     ]),
